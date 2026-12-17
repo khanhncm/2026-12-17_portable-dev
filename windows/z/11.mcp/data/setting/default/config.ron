@@ -1,0 +1,8 @@
+(
+  bind_addr: "127.0.0.1:3006",
+  root_dir: None,
+  max_output_bytes: 131072,
+  default_pwsh_timeout_secs: 60,
+  max_pwsh_timeout_secs: 110,
+  pwsh_bin: "pwsh.exe",
+)
