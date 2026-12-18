@@ -4,6 +4,7 @@ param(
     'java', 'javac', 'rustc', 'cargo', 
     'uv', 'uvx', 'python',
     'ghidrarun', 'analyzeHeadless', 
+    'blender',
     'git', 'node', 'npm'
   )
 )
@@ -12,6 +13,7 @@ $lines = [System.Collections.Generic.List[string]]::new()
 $lines.Add("Checking $($Cmds.Count) commands...")
 Write-Host $lines[-1]
 $missing = 0
+$homePattern = [regex]::Escape(($HOME -replace '\\', '/'))
 foreach ($cmd in $Cmds) {
   $found = Get-Command $cmd -ErrorAction SilentlyContinue
   if (-not $found) {
@@ -21,7 +23,8 @@ foreach ($cmd in $Cmds) {
     Write-Host $line
     continue
   }
-  $path = $found.Source ?? $found.Path ?? $found.Definition
+  $raw = $found.Source ?? $found.Path ?? $found.Definition
+  $path = ($raw -replace '\\', '/') -replace $homePattern, '~'
   $line = "$cmd`t$path"
   $lines.Add($line)
   Write-Host $line

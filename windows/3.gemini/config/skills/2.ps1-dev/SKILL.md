@@ -20,7 +20,7 @@ Enforce dense, portable, fail-fast conventions for PowerShell 7+ scripts on Wind
    ```
 
 1. Prefix newly created `.ps1` scripts and folders chronologically with an incrementing integer and a dot (`1.`, `2.`, `3.`, ...) in creation order, resetting to `1.` inside each folder (e.g., `1.config.ps1`, `2.tasks/1.build.ps1`). Leave root entrypoints (e.g., `main.ps1`) unprefixed, dot-source numbered scripts via `$PSScriptRoot` with forward slashes (e.g., `. "$PSScriptRoot/1.config.ps1"`), and never renumber existing files or folders.
-1. Set `$ErrorActionPreference = 'Stop'` at the top. Fail fast: use guard clauses, bouncer pattern, early return, and short-circuiting so invalid states crash immediately. 
+1. Set `$ErrorActionPreference = 'Stop'` at the top (under `param`). Fail fast: use guard clauses, bouncer pattern, early return, and short-circuiting so invalid states crash immediately. 
 1. favor continue, break, throw, no nested if
 1. handle bad case first, happy path later . handle short path first, long path later.
 1. Anchor paths for portability with `$PSScriptRoot`, `Resolve-Path`, (ban `$ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath`),`Push-Location`, and `Pop-Location`. Prefer relative paths; use absolute paths only as a last resort.
