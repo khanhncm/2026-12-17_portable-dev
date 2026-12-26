@@ -8,7 +8,7 @@ Enforce dense, portable, fail-fast conventions for Ghidra `analyzeHeadless` and 
 
 ## Rules
 
-1. Target Windows 11 `x86_64`. Use `/` for paths, `~/` for user home path, LF (`\n`) line endings in all `.java` and text files, and `analyzeHeadless.bat`.
+1. Target Windows 11 `x86_64`. Use `/` for paths, `~/` for user home path, LF (`\n`) line endings in all `.java` and text files, and `analyzeHeadless.bat` directly from `PATH`.
 1. Load `java-dev` skill for all `.java` formatting, style, and fail-fast control flow.
 1. Organize every Ghidra workspace under `decompile/` (never under any `.`-prefixed path segment like `.gemini` or `.cache`):
    - `decompile/proj/` — holds `.gpr` and `.rep/` (`-import` once, then reuse with `-process <binary> -noanalysis`).
@@ -59,7 +59,7 @@ public class CheckBlocks extends GhidraScript {
 
 ```pwsh
 New-Item -ItemType Directory -Force "decompile/1.CheckBlocks/slop" | Out-Null
-"" | & "~/z/9.ghidra/slop/install/latest/support/analyzeHeadless.bat" `
+"" | analyzeHeadless.bat `
   "decompile/proj" "app_audit" -process "app.EXE" -noanalysis -readOnly `
   -scriptPath "decompile/1.CheckBlocks" `
   -postScript "CheckBlocks.java" "decompile/1.CheckBlocks/slop/2.blocks.txt" `
