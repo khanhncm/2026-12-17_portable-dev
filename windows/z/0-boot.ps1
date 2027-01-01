@@ -1,4 +1,4 @@
-function Get-ZBoot {
+﻿function Get-ZBoot {
   param(
     [string]$BootDir = $PSScriptRoot
   )
@@ -30,7 +30,7 @@ function Get-ZToolNames {
   }
   $resolved = [System.Collections.Generic.List[string]]::new()
   foreach ($f in $Filter) {
-    $hit = $sorted | Where-Object { $_ -ieq $f -or ($_ -replace '^\d+\.', '') -ieq $f } | Select-Object -First 1
+    $hit = $sorted | Where-Object { $_ -ieq $f -or ($_ -replace '^\d+-', '') -ieq $f } | Select-Object -First 1
     if (-not $hit) {
       throw "Unknown tool: $f"
     }
