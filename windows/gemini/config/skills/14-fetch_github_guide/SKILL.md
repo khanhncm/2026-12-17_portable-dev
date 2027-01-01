@@ -6,11 +6,6 @@ description: Clone or update GitHub docs, guides, or agent skills into ~/=read/3
 
 Download or update GitHub documentation and AI agent skill repositories into `~/=read/3.guide/[<category>/]<N>.<owner>.<repo>` via a shallow git clone (`--depth 1`), record provenance in `version.txt`, and keep `~/=read/3.guide/note.md` in sync.
 
-## When to Use
-
-- The user asks to clone, download, or add a GitHub documentation, guide, or AI agent skill repository to `~/=read/3.guide/`.
-- The user asks to update an existing `~/=read/3.guide/[<category>/]<N>.<owner>.<repo>` repository or refresh its `version.txt`.
-
 ## Steps
 
 ### 1. Determine the Target Directory

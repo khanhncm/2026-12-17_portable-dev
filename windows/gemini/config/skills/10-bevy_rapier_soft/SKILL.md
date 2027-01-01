@@ -1,6 +1,6 @@
 ---
 name: bevy-rapier-soft
-description: Bevy 0.20 + bevy_rapier3d 0.37 (Rapier 0.36+) native soft-body physics (cloth, rope, volumetric FEM flesh, cage skinning). Load for any Bevy/Rapier cloth, hair, breast, flesh, skirt, ribbon, or deformable physics task.
+description: Bevy 0.20 + bevy_rapier3d 0.37 (Rapier 0.36+) native soft-body physics (cloth, rope, volumetric FEM flesh, cage skinning).
 ---
 # bevy-rapier-soft
 

@@ -4,13 +4,7 @@ description: Download and extract GitHub release assets into ~/=read/2.release/ 
 ---
 # Fetch GitHub Release
 
-Download GitHub release assets into `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>`, extract `.zip`, `.7z`, `.rar`, and `.tar.gz` archives using `7z` only (fail-fast, no fallbacks), record provenance in `version.txt`, and keep `~/=read/2.release/note.md` in sync.
-
-## When to Use
-
-- The user asks to download, pull, or fetch a GitHub release asset into `~/=read/2.release/`.
-- The user shares a GitHub release URL (`/releases`, `/releases/tag/<tag>`, or `/releases/download/<tag>/<asset>`) or repo URL requesting a release binary or archive.
-- The user asks to update an existing `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>` directory or refresh its `version.txt`.
+Download GitHub release assets into `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>` using Windows 11 `pwsh 7+`, extract `.zip`, `.7z`, `.rar`, and `.tar.gz` archives using `7z` only (fail-fast, no fallbacks), record provenance in `version.txt`, and keep `~/=read/2.release/note.md` in sync.
 
 ## Steps
 
@@ -31,40 +25,77 @@ Download GitHub release assets into `~/=read/2.release/[<category>/]<N>.<owner>.
 1. Derive `<asset>` from the asset filename (check compound extensions first):
    - If the filename ends with `.tar.gz`, `.zip`, `.7z`, or `.rar` (case-insensitive), strip that archive extension to form `<asset>`.
    - Otherwise, keep the full asset filename as `<asset>`.
-2. List `~/=read/2.release/` (or the matching category subfolder; create it with `mkdir -p` if missing):
+2. List `~/=read/2.release/` (or the matching category subfolder; create it with `New-Item -ItemType Directory -Force` if missing):
    - If a directory matching `*.<owner>.<repo>.<asset>` already exists, reuse its existing `<N>` (update mode). Confirm before overwriting if the user did not ask to update.
    - Otherwise, use the index `#` explicitly specified by the user, or auto-assign `max(existing N) + 1` (starting at `1` if the folder is empty).
 3. Set the target path to `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>`.
 
 ### 3. Download and Extract (`7z` Only, Fail-Fast)
 
-1. Download the release asset to `/tmp/<filename>` (fail fast on HTTP errors):
+Use `pwsh 7+` with `$ErrorActionPreference = 'Stop'`, `$PSNativeCommandUseErrorActionPreference = $true`, and `/` paths:
 
-```bash
-curl -fsSL "<browser_download_url>" -o "/tmp/<filename>"
+1. Download the release asset to a temp folder under `$env:TEMP` (fail fast on HTTP errors):
+
+```pwsh
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$homeDir = $HOME -replace '\\', '/'
+$tmpDir = "$($env:TEMP -replace '\\', '/')/fetch_github_release"
+$dst = "$homeDir/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>"
+$tmpFile = "$tmpDir/<filename>"
+New-Item -ItemType Directory -Force $tmpDir | Out-Null
+curl -fsSL "<browser_download_url>" -o $tmpFile
 ```
 
-2. Create or clean the target directory `mkdir -p ~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>` (when updating, clear old extracted files first so stale files do not remain).
-3. Handle the downloaded file based on its extension (case-insensitive), using `7z` exclusively and failing fast on any error (never fall back to `tar`, `gzip`, `unzip`, `unrar`, `unar`, `bsdtar`, or Python archive modules):
+2. Create or clean the target directory (when updating, remove old extracted contents first so stale files do not remain):
+
+```pwsh
+if (Test-Path -LiteralPath $dst) {
+  Remove-Item -LiteralPath $dst -Recurse -Force
+}
+New-Item -ItemType Directory -Force $dst | Out-Null
+```
+
+3. Handle the downloaded file based on its extension (case-insensitive), using `7z` exclusively and failing fast on any non-zero exit code (never fall back to `Expand-Archive`, `tar`, `gzip`, `unzip`, `unrar`, `unar`, `bsdtar`, or Python archive modules):
    - **`.zip`, `.7z`, or `.rar`**:
 
-```bash
-7z x "/tmp/<filename>" -o"$HOME/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>" -y
+```pwsh
+7z x $tmpFile "-o$dst" -y
 ```
 
-   - **`.tar.gz`**: Decompress the `.gz` stream and extract the inner `.tar` archive in one fail-fast `7z` pipeline:
+   - **`.tar.gz`**: Decompress `.gz` to `$tmpDir` first, then extract the inner `.tar` into `$dst` using `7z` in two fail-fast steps (avoiding PowerShell pipeline re-encoding of binary streams):
 
-```bash
-set -o pipefail && 7z x "/tmp/<filename>" -so | 7z x -si -ttar -o"$HOME/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>" -y
+```pwsh
+$tarDir = "$tmpDir/tar"
+if (Test-Path -LiteralPath $tarDir) {
+  Remove-Item -LiteralPath $tarDir -Recurse -Force
+}
+New-Item -ItemType Directory -Force $tarDir | Out-Null
+7z x $tmpFile "-o$tarDir" -y
+$tarFile = (Get-ChildItem -LiteralPath $tarDir -Filter '*.tar' | Select-Object -First 1).FullName -replace '\\', '/'
+if (-not $tarFile) {
+  throw "missing inner tar after decompressing: $tmpFile"
+}
+7z x $tarFile "-o$dst" -y
 ```
 
-   - **All other extensions**: Do not extract; move `/tmp/<filename>` directly to `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>/<filename>`.
+   - **All other extensions**: Do not extract; move `$tmpFile` directly into `$dst`:
 
-4. Remove `/tmp/<filename>` if it still exists after extraction.
+```pwsh
+Move-Item -LiteralPath $tmpFile -Destination "$dst/<filename>" -Force
+```
+
+4. Clean up `$tmpDir` after extraction succeeds:
+
+```pwsh
+if (Test-Path -LiteralPath $tmpDir) {
+  Remove-Item -LiteralPath $tmpDir -Recurse -Force
+}
+```
 
 ### 4. Write `version.txt`
 
-Write `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>/version.txt` with exactly 4 lines:
+Write `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>/version.txt` with LF (`\n`) line endings and exactly 4 lines:
 
 ```text
 https://github.com/<owner>/<repo>/releases/tag/<tag>
@@ -88,16 +119,16 @@ Maintain `~/=read/2.release/note.md` as the master index of downloaded releases:
 
 Run a quick check before reporting completion:
 
-```bash
-ls -la ~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>/
-cat ~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>/version.txt
-cat ~/=read/2.release/note.md
+```pwsh
+Get-ChildItem -Force $dst
+Get-Content -Raw "$dst/version.txt"
+Get-Content -Raw "$homeDir/=read/2.release/note.md"
 ```
 
 Confirm the target directory contains the extracted contents (or downloaded asset file), `version.txt` has all 4 lines populated, and `note.md` lists the release under the right heading.
 
 ## Gotchas
 
-- **7z only, fail-fast**: Use `7z` exclusively for `.zip`, `.7z`, `.rar`, and `.tar.gz` extraction. Never fall back to `tar`, `gzip`, `unzip`, `unrar`, `unar`, `bsdtar`, `py7zr`, or `zipfile`. If `7z` is missing or exits non-zero, abort immediately and report the error.
-- **GitHub API rate limits**: Unauthenticated requests to `api.github.com` are limited to 60 per hour per IP. If `GITHUB_TOKEN` or `GH_TOKEN` is set in the environment, pass `-H "Authorization: Bearer $GITHUB_TOKEN"` to `curl`.
+- **7z only, fail-fast**: Use `7z` exclusively for `.zip`, `.7z`, `.rar`, and `.tar.gz` extraction. Never fall back to `Expand-Archive`, `tar`, `gzip`, `unzip`, `unrar`, `unar`, `bsdtar`, `py7zr`, or `zipfile`. If `7z` is missing or exits non-zero, abort immediately and report the error.
+- **GitHub API rate limits**: Unauthenticated requests to `api.github.com` are limited to 60 per hour per IP. If `$env:GITHUB_TOKEN` or `$env:GH_TOKEN` is set, pass `-H "Authorization: Bearer $($env:GITHUB_TOKEN ?? $env:GH_TOKEN)"` to `curl`.
 - **Non-archive assets**: Only extract `.zip`, `.7z`, `.rar`, and `.tar.gz` files. Leave `.tar.xz`, `.tar.zst`, `.exe`, `.deb`, `.AppImage`, or raw binaries unextracted inside `~/=read/2.release/[<category>/]<N>.<owner>.<repo>.<asset>/`.

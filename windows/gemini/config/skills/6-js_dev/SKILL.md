@@ -6,13 +6,6 @@ description: JavaScript (.js, .mjs, .cjs) coding style, convention, folder struc
 
 Enforce a compact, fail-fast JavaScript (`.js`, `.mjs`, `.cjs`) coding style targeting Windows 11 `x86_64`. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
-## When to Use
-
-- Writing new JavaScript (`.js`, `.mjs`, `.cjs`) files or snippets.
-- Editing, refactoring, or debugging existing JavaScript code.
-- Organizing JavaScript module files and folders.
-- Discussing hex colors alongside JavaScript development.
-
 ## Rules
 
 ### 1. Files and Imports

@@ -6,11 +6,6 @@ description: Clone or update GitHub repos into ~/=read/1.dep/ with version.txt a
 
 Download or update GitHub source repositories into `~/=read/1.dep/<N>.<owner>.<repo>` (or a category subfolder such as `~/=read/1.dep/<category>/<N>.<owner>.<repo>`) via a shallow git clone (`--depth 1`), record provenance in `version.txt`, and keep `~/=read/1.dep/note.md` in sync.
 
-## When to Use
-
-- The user asks to clone, download, or add a GitHub source repository to `~/=read/1.dep/`.
-- The user asks to update an existing `~/=read/1.dep/<N>.<owner>.<repo>` dependency or refresh its `version.txt`.
-
 ## Steps
 
 ### 1. Determine the Target Directory

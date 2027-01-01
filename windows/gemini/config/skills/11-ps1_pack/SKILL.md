@@ -6,11 +6,6 @@ description: Generate a .ps1 one-liner to pack a folder into an encrypted .7z ar
 
 Generates a single-line PowerShell (`.ps1`) command to archive a specified folder into a password-protected, uncompressed `.7z` archive placed alongside the source folder.
 
-## When to Use
-
-- The user asks to generate a PowerShell (`.ps1`) one-liner or command to pack, zip, or archive a folder with `7z`.
-- The user references packing a folder with password `4arst`, `-mx=0`, `-mhe=on`, New York date prefixing, or folder initials naming.
-
 ## Steps
 
 1. **Identify Target Folder:** Extract the folder name and path from the user's prompt. Convert to an absolute path (if only a folder name is given, use its full path or prompt-provided path; if unspecified, use a clear absolute path variable or ask if missing).

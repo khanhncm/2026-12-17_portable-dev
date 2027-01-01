@@ -6,13 +6,6 @@ description: Rust (.rs) coding style, convention, folder structure.
 
 Enforce a compact, fail-fast Rust (`.rs`) coding style targeting Windows 11 `x86_64` with clippy-only verification. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
-## When to Use
-
-- Writing new Rust (`.rs`) files or snippets.
-- Editing, refactoring, or debugging existing Rust code.
-- Organizing Rust module files and folders.
-- Discussing hex colors alongside Rust development.
-
 ## Rules
 
 ### 1. Files and Modules
