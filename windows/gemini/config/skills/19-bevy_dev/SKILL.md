@@ -1,5 +1,5 @@
 ---
-name: bevy_dev
+name: bevy-dev
 description: Bevy UI, DPI scaling, layout, and rendering conventions and gotchas.
 ---
 # bevy-dev

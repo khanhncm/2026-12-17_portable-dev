@@ -1,5 +1,5 @@
 ---
-name: fetch_github_dep
+name: fetch-github-dep
 description: Clone or update GitHub repos into ~/=read/1.dep/ with version.txt and note.md index.
 ---
 # Fetch GitHub Dependency

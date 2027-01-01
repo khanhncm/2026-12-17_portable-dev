@@ -1,5 +1,5 @@
 ---
-name: fetch_github_release
+name: fetch-github-release
 description: Download and extract GitHub release assets into ~/=read/2.release/ using 7z with version.txt and note.md index.
 ---
 # Fetch GitHub Release

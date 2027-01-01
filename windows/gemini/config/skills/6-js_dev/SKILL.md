@@ -1,10 +1,10 @@
 ---
-name: js_dev
+name: js-dev
 description: JavaScript (.js, .mjs, .cjs) coding style, convention, folder structure.
 ---
 # js-dev
 
-Enforce a compact, fail-fast JavaScript (`.js`, `.mjs`, `.cjs`) coding style targeting Windows 11 `x86_64`. Follow `project_layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
+Enforce a compact, fail-fast JavaScript (`.js`, `.mjs`, `.cjs`) coding style targeting Windows 11 `x86_64`. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
 ## When to Use
 
@@ -17,7 +17,7 @@ Enforce a compact, fail-fast JavaScript (`.js`, `.mjs`, `.cjs`) coding style tar
 
 ### 1. Files and Imports
 
-- Follow `project_layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
+- Follow `project-layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
 - Leave root entrypoints (`main.js`, `index.js`) and folder entrypoints (`index.js`, e.g., `2-engine/index.js`) unprefixed.
 - Import numbered files using relative forward-slash paths (e.g., `import { loadTheme } from "./1-theme.js";`).
 

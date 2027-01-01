@@ -1,14 +1,14 @@
 ---
-name: ps1_dev
+name: ps1-dev
 description: PowerShell 7+ (pwsh) coding style, convention, folder structure.
 ---
 # PowerShell Coding Style
 
-Enforce dense, portable, fail-fast conventions for PowerShell 7+ scripts on Windows 11 x86_64. Follow `project_layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
+Enforce dense, portable, fail-fast conventions for PowerShell 7+ scripts on Windows 11 x86_64. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
 ## Rules
 
-1. Follow `project_layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
+1. Follow `project-layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
 1. Target `pwsh` 7+ and favor modern PowerShell 7+ syntax (ban legacy PowerShell 5.1 idioms):
 
    ```pwsh

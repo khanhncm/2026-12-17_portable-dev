@@ -1,5 +1,5 @@
 ---
-name: long_job
+name: long-job
 description: Handle long-running, batch, or timeout-prone jobs in any tool, programming language
 ---
 # Long Job Handling

@@ -1,5 +1,5 @@
 ---
-name: master_dev
+name: master-dev
 description: ALWAYS load first for any local coding, scripting, probing, reverse-engineering, asset export, file layout, or CLI task on Windows; contains the automatic skill routing table, installed CLI tool paths, fail-fast philosophy, 60s timeout policy, and *.o.md access ban.
 ---
 ### 1. Core Philosophy: Always Fail Fast
@@ -47,21 +47,21 @@ npm	MISSING
 
 Always load matching skills (load the latest if the skill name has an optional `YYYY_MM_DD-` prefix) whenever the user asks why, what for, how to, or to plan, do, review, refactor, audit, check, test, look, or watch:
 
-* Creating a new skill -> load `new_skill`
-* Creating or organizing scripts, stage folders, outputs (`out/`), discovery probes (`recon/`), or file numbering in any language -> load `project_layout`
-* Creating a GitHub repository -> load `create_github_repo`
-* Publishing an existing local folder to GitHub -> load `publish_github`
-* PowerShell, `ps1`, `pwsh` -> load `ps1_dev`
-* Ghidra -> load `ghidra_dev` and `java_dev`
-* Java -> load `java_dev`
-* Python, `py` -> load `py_dev`
-* Rust, `cargo` -> load `rs_dev`
-* Bevy, `bevy_ui`, `ComputedNode`, `ScrollPosition`, Bevy layout/DPI -> load `bevy_dev`
-* C#, `.cs`, `dotnet` -> load `cs_dev`
-* JavaScript, `.js`, `.mjs`, `.cjs` -> load `js_dev`
-* Bevy/Rapier cloth, hair, breast, flesh, skirt, ribbon, or deformable/soft-body physics -> load `bevy_rapier_soft`
-* Bulk exports, asset pipelines, downloads, builds, scrapers, or any task that processes many items or risks hitting a 60s timeout -> load `long_job`
-* Load any other relevant skill automatically when it fits the task (such as `ps1_pack`).
+* Creating a new skill -> load `new-skill`
+* Creating or organizing scripts, stage folders, outputs (`out/`), discovery probes (`recon/`), or file numbering in any language -> load `project-layout`
+* Creating a GitHub repository -> load `create-github-repo`
+* Publishing an existing local folder to GitHub -> load `publish-github`
+* PowerShell, `ps1`, `pwsh` -> load `ps1-dev`
+* Ghidra -> load `ghidra-dev` and `java-dev`
+* Java -> load `java-dev`
+* Python, `py` -> load `py-dev`
+* Rust, `cargo` -> load `rs-dev`
+* Bevy, `bevy_ui`, `ComputedNode`, `ScrollPosition`, Bevy layout/DPI -> load `bevy-dev`
+* C#, `.cs`, `dotnet` -> load `cs-dev`
+* JavaScript, `.js`, `.mjs`, `.cjs` -> load `js-dev`
+* Bevy/Rapier cloth, hair, breast, flesh, skirt, ribbon, or deformable/soft-body physics -> load `bevy-rapier-soft`
+* Bulk exports, asset pipelines, downloads, builds, scrapers, or any task that processes many items or risks hitting a 60s timeout -> load `long-job`
+* Load any other relevant skill automatically when it fits the task (such as `ps1-pack`).
 
 ### 5. Timeout Handling (60s Limit)
 
@@ -81,4 +81,4 @@ If a task times out at 60s:
 
 - Do not silently fall back to `pip` or system `python` when `uv` is expected for Python tasks.
 - Do not open or inspect `*.o.md` files proactively during codebase exploration; wait for explicit user permission.
-- Treat `master_dev` (Section 4) as the single source of truth for skill-loading rules rather than relying on individual skill descriptions; load matching skills as soon as a domain or task is identified.
+- Treat `master-dev` (Section 4) as the single source of truth for skill-loading rules rather than relying on individual skill descriptions; load matching skills as soon as a domain or task is identified.

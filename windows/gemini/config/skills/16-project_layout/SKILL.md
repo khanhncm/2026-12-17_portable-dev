@@ -1,5 +1,5 @@
 ---
-name: project_layout
+name: project-layout
 description: Shared language-agnostic project folder structure, chronological numeric file/folder naming, exported asset naming, renumbering policy, out/ output isolation, and recon/ discovery probe layout
 ---
 # Project Layout

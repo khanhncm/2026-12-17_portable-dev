@@ -1,14 +1,14 @@
 ---
-name: cs_dev
+name: cs-dev
 description: C# (.cs, dotnet) coding style, convention, folder structure.
 ---
 # C# Coding Style
 
-Enforce dense, portable, fail-fast conventions for C# (`.cs`, `dotnet`) code on Windows 11 x86_64. Follow `project_layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
+Enforce dense, portable, fail-fast conventions for C# (`.cs`, `dotnet`) code on Windows 11 x86_64. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
 ## Rules
 
-1. Follow `project_layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
+1. Follow `project-layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
 1. Target modern `.NET` (`dotnet` SDK, file-scoped namespaces, top-level statements for entrypoints, `dotnet build && dotnet test`, `dotnet run`).
 1. Leave `Program.cs`, `.csproj`-compiled class/namespace files, and project folders unprefixed.
 1. For file-based apps (`.cs` files run directly via `dotnet run 1-app.cs`), write all outputs, logs, and dumps into `slop/` with chronological numeric prefixes (`1-<output>.txt`, `2-<run>.log`, ...), resetting to `1-` inside `slop/`. Add `#:property ArtifactsPath=slop/target` at the top so `dotnet run 1-app.cs` directs compiled binaries and build artifacts into `slop/target/`.

@@ -1,5 +1,5 @@
 ---
-name: create_github_repo
+name: create-github-repo
 description: Create a private GitHub repo named YYYY_MM_DD-repo_name with note.o.md.
 ---
 # Create GitHub Repo

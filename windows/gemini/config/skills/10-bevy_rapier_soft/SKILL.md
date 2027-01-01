@@ -1,5 +1,5 @@
 ---
-name: bevy_rapier_soft
+name: bevy-rapier-soft
 description: Bevy 0.20 + bevy_rapier3d 0.37 (Rapier 0.36+) native soft-body physics (cloth, rope, volumetric FEM flesh, cage skinning). Load for any Bevy/Rapier cloth, hair, breast, flesh, skirt, ribbon, or deformable physics task.
 ---
 # bevy-rapier-soft
@@ -27,7 +27,7 @@ Inspect `~/=read/1.dep/rust/2.dimforge.rapier/bindings/bevy_rapier/` before codi
 
 ## Rules
 
-1. Load `rs_dev` for all Rust formatting, fail-fast conventions, and `cargo clippy --bins` verification.
+1. Load `rs-dev` for all Rust formatting, fail-fast conventions, and `cargo clippy --bins` verification.
 2. Never attach `RigidBody::Dynamic` directly to bone entities mutated by Bevy `AnimationPlayer` (transform tug-of-war).
 3. For skinned rigs with animated bones, bridge `kinematic parent bone -> SoftBodyAttachments / SoftBodyKinematicTargets -> write particle positions back to child bone rotations after AnimationPlayer`, and mute/blend any pre-baked cloth/hair/breast animation tracks to avoid double-motion.
 4. For standalone cloth or volumetric flesh meshes, drive the visual mesh directly with `SoftBodyMeshSync` and pin anchor vertices via `SoftBodyAttachments`.

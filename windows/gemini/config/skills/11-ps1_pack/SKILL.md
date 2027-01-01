@@ -1,5 +1,5 @@
 ---
-name: ps1_pack
+name: ps1-pack
 description: Generate a .ps1 one-liner to pack a folder into an encrypted .7z archive.
 ---
 # PowerShell 7z Folder Packer

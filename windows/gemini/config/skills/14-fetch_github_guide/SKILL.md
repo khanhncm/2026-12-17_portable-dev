@@ -1,5 +1,5 @@
 ---
-name: fetch_github_guide
+name: fetch-github-guide
 description: Clone or update GitHub docs, guides, or agent skills into ~/=read/3.guide/ with version.txt and note.md index.
 ---
 # Fetch GitHub Guide

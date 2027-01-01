@@ -1,15 +1,15 @@
 ---
-name: ghidra_dev
+name: ghidra-dev
 description: Ghidra analyzeHeadless and GhidraScript (.java) workflow.
 ---
 # Ghidra Headless Workflow
 
-Enforce dense, portable, fail-fast conventions for Ghidra `analyzeHeadless` and `GhidraScript` (`.java`) on Windows 11 x86_64. Follow `project_layout` for shared chronological numbering, renumbering, and `slop/` rules.
+Enforce dense, portable, fail-fast conventions for Ghidra `analyzeHeadless` and `GhidraScript` (`.java`) on Windows 11 x86_64. Follow `project-layout` for shared chronological numbering, renumbering, and `slop/` rules.
 
 ## Rules
 
 1. Target Windows 11 `x86_64`. Use `/` for paths, `~/` for user home path, LF (`\n`) line endings in all `.java` and text files, and `analyzeHeadless.bat` directly from `PATH`.
-1. Load `java_dev` skill for all `.java` formatting, style, and fail-fast control flow.
+1. Load `java-dev` skill for all `.java` formatting, style, and fail-fast control flow.
 1. Organize every Ghidra workspace under `decompile/` (never under any `.`-prefixed path segment like `.gemini` or `.cache`):
    - `decompile/proj/` — holds `.gpr` and `.rep/` (`-import` once, then reuse with `-process <binary> -noanalysis`).
    - `decompile/<N>-<step_name>/` — chronological folder per step in `lowercase_snake_case` (`1-decompile_char_select/`, `2-inspect_char_select_args/`), never renumbering existing folders, scripts, logs, or dumps.

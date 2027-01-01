@@ -1,10 +1,10 @@
 ---
-name: rs_dev
+name: rs-dev
 description: Rust (.rs) coding style, convention, folder structure.
 ---
 # rs-dev
 
-Enforce a compact, fail-fast Rust (`.rs`) coding style targeting Windows 11 `x86_64` with clippy-only verification. Follow `project_layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
+Enforce a compact, fail-fast Rust (`.rs`) coding style targeting Windows 11 `x86_64` with clippy-only verification. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
 ## When to Use
 
@@ -17,7 +17,7 @@ Enforce a compact, fail-fast Rust (`.rs`) coding style targeting Windows 11 `x86
 
 ### 1. Files and Modules
 
-- Follow `project_layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
+- Follow `project-layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
 - Leave crate entrypoints (`src/main.rs`, `src/lib.rs`) and folder entrypoints (`mod.rs`, e.g., `2-engine/mod.rs`) unprefixed.
 - Wire every numbered module using `#[path = "..."]` with forward slashes (e.g., `#[path = "1-config.rs"] mod config;` or `#[path = "2-engine/mod.rs"] mod engine;`).
 - Never use glob/wildcard imports (`use ...::*;`, including `use bevy::prelude::*;`). Always import specific items explicitly or reference them through their crate/module namespace.

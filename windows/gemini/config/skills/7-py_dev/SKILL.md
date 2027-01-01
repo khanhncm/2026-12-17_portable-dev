@@ -1,17 +1,17 @@
 ---
-name: py_dev
+name: py-dev
 description: Python (.py, uv) coding style, convention, folder structure.
 ---
 # Python Coding Style
 
-Enforce dense, portable, fail-fast conventions for Python (`uv`) scripts on Windows 11 x86_64. Follow `project_layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
+Enforce dense, portable, fail-fast conventions for Python (`uv`) scripts on Windows 11 x86_64. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
 ## Rules
 
-1. Follow `project_layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`, pass `newline="\n"` when writing files), chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
+1. Follow `project-layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`, pass `newline="\n"` when writing files), chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
 1. Always use `uv` for Python; ban bare `python` and `pip`. For standalone numbered scripts, pass dependencies via `uv run --python 3.12 --with <pkg>` (pinning a wheel-ready Python version when needed) instead of creating `pyproject.toml`, `uv.lock`, `.venv`, or `# /// script` headers.
 1. Leave imported `.py` modules, package folders, `main.py`, and `__init__.py` unprefixed (Python `import` syntax rejects leading digits).
-1. Pair every standalone script `<N>-<name>.py` (including `recon/<N>-probe_<topic>.py`) with a `pwsh 7+` runner `<N>.1-run.ps1` (following `ps1_dev`, starting with `#Requires -Version 7.0`, anchoring paths to `$PSScriptRoot`, and forwarding script flags such as `-Overwrite`, `-Limit`, `-Filter`, `-Offline`). Run via `pwsh -NoProfile -File "./<N>.1-run.ps1"` instead of ad-hoc `uv run` commands.
+1. Pair every standalone script `<N>-<name>.py` (including `recon/<N>-probe_<topic>.py`) with a `pwsh 7+` runner `<N>.1-run.ps1` (following `ps1-dev`, starting with `#Requires -Version 7.0`, anchoring paths to `$PSScriptRoot`, and forwarding script flags such as `-Overwrite`, `-Limit`, `-Filter`, `-Offline`). Run via `pwsh -NoProfile -File "./<N>.1-run.ps1"` instead of ad-hoc `uv run` commands.
 1. Fail fast: use guard clauses, bouncer pattern, early `return`, short-circuiting (`and`, `or`), `assert`, and immediate exceptions (`ValueError`, `RuntimeError`, `FileNotFoundError`) so invalid states crash immediately. Ban silent fallbacks (`.get(..., default)`, `or` hiding bad input) and defensive `try/except` recovery.
 1. Favor `continue`, `break`, `raise`, no nested `if`.
 1. Handle bad case first, happy path later. Handle short path first, long path later.

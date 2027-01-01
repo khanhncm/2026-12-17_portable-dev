@@ -1,14 +1,14 @@
 ---
-name: java_dev
+name: java-dev
 description: Java (.java) coding style, convention, folder structure.
 ---
 # Java Coding Style
 
-Enforce dense, portable, fail-fast conventions for Java (`.java`) code on Windows 11 x86_64. Follow `project_layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
+Enforce dense, portable, fail-fast conventions for Java (`.java`) code on Windows 11 x86_64. Follow `project-layout` for shared chronological numbering, exported asset naming, renumbering, `out/`, and `recon/` rules.
 
 ## Rules
 
-1. Follow `project_layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
+1. Follow `project-layout` for Windows 11 `x86_64`, `/` paths, `~/` home, LF (`\n`) line endings, chronological numbering (`1-`, `1.1-`, `lowercase_snake_case`), `out/`, and `recon/` probes.
 1. For standalone single-file `.java` scripts (run directly via `java 1-run.java`), declare an explicit `class` inside the file (e.g., `class Run { ... }`). Leave `package` folders and `javac`-compiled `public class` files unprefixed.
 1. Fail fast: use guard clauses, bouncer pattern, early `return`, short-circuiting (`&&`, `||`), `Objects.requireNonNull(...)`, `assert`, and immediate unchecked exceptions (`IllegalStateException`, `IllegalArgumentException`, `UncheckedIOException`) so invalid states crash immediately. Ban silent fallbacks, `Optional.orElse(...)` masking failures, and defensive `try/catch` recovery.
 1. Favor `continue`, `break`, `throw`, no nested `if`.
