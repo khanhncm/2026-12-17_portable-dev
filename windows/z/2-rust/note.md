@@ -1,1 +1,0 @@
-change msvs to gnu . 1.install.ps1  . also, any problem i would run into

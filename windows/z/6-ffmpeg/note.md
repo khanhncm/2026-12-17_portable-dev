@@ -1,1 +1,0 @@
-zcode write z/6.ffmpeg/vet/1.install.ps1 to install BtbN/FFmpeg-Builds nightly build shared gpl. . store download and install in ../slop/install/latest . the .exe live in bin/ .  keep the download to reuse if install again
